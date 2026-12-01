@@ -3,7 +3,7 @@ title: 'Day 2'
 description: 'Gift Shop'
 pubDate: 'Dec 2, 2025'
 heroImage: '../../../assets/aoc.png'
-category: "Advent of Code"
+category: "Advent of Code 2025"
 ---
 
 ## Part 1

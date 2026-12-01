@@ -3,7 +3,7 @@ title: 'Day 1'
 description: 'Secret Entrance'
 pubDate: 'Dec 1, 2025'
 heroImage: '../../../assets/aoc.png'
-category: "Advent of Code"
+category: "Advent of Code 2025"
 ---
 
 ## Part 1
