@@ -1,4 +1,6 @@
 ---
+import { BUILD_COMMIT, BUILD_TIME, REPO_URL } from '../build-info';
+
 const today = new Date();
 ---
 
@@ -24,7 +26,37 @@ const today = new Date();
 			>
 		</a>
 	</div>
+	<p class="build-info">
+		<span>Last built <time datetime={BUILD_TIME} data-build-time>{new Date(BUILD_TIME).toUTCString()}</time></span>
+		{BUILD_COMMIT && (
+			<>
+				<span class="dot">•</span>
+				<a href={`${REPO_URL}/commit/${BUILD_COMMIT}`} target="_blank">{BUILD_COMMIT}</a>
+			</>
+		)}
+		<span class="dot">•</span>
+		<a href={REPO_URL} target="_blank">GitHub</a>
+	</p>
 </footer>
+<script>
+	// Show the build time as "N minutes ago", relative to when the page is viewed
+	const el = document.querySelector<HTMLTimeElement>('[data-build-time]');
+	if (el) {
+		const seconds = Math.round((Date.now() - new Date(el.dateTime).getTime()) / 1000);
+		const units: [Intl.RelativeTimeFormatUnit, number][] = [
+			['year', 31536000],
+			['month', 2592000],
+			['week', 604800],
+			['day', 86400],
+			['hour', 3600],
+			['minute', 60],
+			['second', 1],
+		];
+		const [unit, size] = units.find(([, size]) => Math.abs(seconds) >= size) ?? ['second', 1];
+		el.textContent = new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(-Math.floor(seconds / size), unit);
+		el.title = new Date(el.dateTime).toLocaleString();
+	}
+</script>
 <style>
 	footer {
 		padding: 2em 1em 6em 1em;
@@ -44,5 +76,19 @@ const today = new Date();
 	}
 	.social-links a:hover {
 		color: #bac2de;
+	}
+	.build-info {
+		margin: 1.5em 0 0;
+		font-size: 0.85rem;
+		color: #6c7086;
+	}
+	.build-info a {
+		color: #7f849c;
+	}
+	.build-info a:hover {
+		color: #bac2de;
+	}
+	.build-info .dot {
+		margin: 0 0.4em;
 	}
 </style>
