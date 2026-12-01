@@ -23,6 +23,8 @@ Same list, but now we want the three IDs that appear *least* often.
 
 ## Solution
 
+[GitHub](https://github.com/kashsuks/advent-of-code-2026/blob/master/day1/main.py)
+
 ```python
 from collections import Counter
 from math import prod
