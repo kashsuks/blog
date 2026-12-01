@@ -27,6 +27,11 @@ const groupedPosts = categorizedPosts.reduce((acc, post) => {
 
 // Sort categories alphabetically
 const sortedCategories = Object.keys(groupedPosts).sort((a, b) => a.localeCompare(b));
+
+// Featured post: the most recent post (already sorted newest first).
+// Whether it's within the past week is checked in the browser, so the
+// homepage stays correct even if the site isn't rebuilt every day.
+const featuredPost = posts.find(post => post.data.pubDate.valueOf() <= Date.now());
 ---
 
 <!doctype html>
@@ -57,6 +62,47 @@ const sortedCategories = Object.keys(groupedPosts).sort((a, b) => a.localeCompar
 				color: rgb(var(--gray));
 				font-size: 1.25rem;
 				margin: 0;
+			}
+
+			/* Featured post (latest from the past week) */
+			.featured {
+				margin-top: 2rem;
+				text-align: center;
+			}
+
+			.featured-label {
+				color: #b4befe;
+				font-size: 0.9rem;
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+				margin: 0 0 1rem;
+			}
+
+			.featured a {
+				display: block;
+				text-decoration: none;
+			}
+
+			.featured img {
+				width: 100%;
+				height: auto;
+				border-radius: 12px;
+				margin-bottom: 0.5rem;
+				transition: 0.2s ease;
+			}
+
+			.featured a:hover img {
+				box-shadow: var(--box-shadow);
+			}
+
+			.featured .title {
+				font-size: 2rem;
+				transition: 0.2s ease;
+			}
+
+			.featured a:hover .title,
+			.featured a:hover .date {
+				color: #b4befe;
 			}
 
 			/* General posts styling */
@@ -226,6 +272,9 @@ const sortedCategories = Object.keys(groupedPosts).sort((a, b) => a.localeCompar
 				.welcome h1 {
 					font-size: 1.563em;
 				}
+				.featured .title {
+					font-size: 1.563em;
+				}
 				.folder-header {
 					padding: 1rem;
 				}
@@ -242,6 +291,21 @@ const sortedCategories = Object.keys(groupedPosts).sort((a, b) => a.localeCompar
 				<h1>Welcome to my corner of the internet!</h1>
 				<p>I (sometimes) post things here</p>
 			</section>
+
+			{featuredPost && (
+				<section class="featured" data-pubdate={featuredPost.data.pubDate.toISOString()} hidden>
+					<p class="featured-label">Latest post</p>
+					<a href={`/${featuredPost.id}/`}>
+						{featuredPost.data.heroImage && (
+							<Image width={960} height={480} src={featuredPost.data.heroImage} alt="" />
+						)}
+						<h2 class="title">{featuredPost.data.title}</h2>
+						<p class="date">
+							<FormattedDate date={featuredPost.data.pubDate} />
+						</p>
+					</a>
+				</section>
+			)}
 
 			<div class="section-divider"></div>
 
@@ -307,6 +371,15 @@ const sortedCategories = Object.keys(groupedPosts).sort((a, b) => a.localeCompar
 		
 		<script>
 			document.addEventListener('DOMContentLoaded', () => {
+				// Only show the featured post if it was published in the past week
+				const featured = document.querySelector<HTMLElement>('.featured');
+				const pubDate = featured?.dataset.pubdate;
+				if (featured && pubDate) {
+					const age = Date.now() - new Date(pubDate).getTime();
+					const ONE_WEEK = 7 * 24 * 60 * 60 * 1000;
+					if (age >= 0 && age <= ONE_WEEK) featured.hidden = false;
+				}
+
 				const headers = document.querySelectorAll('.folder-header');
 				
 				headers.forEach(header => {
