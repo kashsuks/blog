@@ -1,0 +1,128 @@
+---
+import type { Post } from '../lib/posts';
+import { groupByCategory } from '../lib/posts';
+import PostCard from './PostCard.astro';
+
+interface Props {
+	posts: Post[];
+}
+
+const groups = groupByCategory(Astro.props.posts);
+---
+
+<section class="category-folders">
+	{
+		groups.map(([category, posts]) => (
+			<div class="category-folder">
+				<button class="folder-header" type="button" aria-expanded="false">
+					<span class="folder-icon" aria-hidden="true">▶</span>
+					<h2 class="category-title">{category}</h2>
+					<span class="post-count">
+						{posts.length} {posts.length === 1 ? 'post' : 'posts'}
+					</span>
+				</button>
+				<div class="folder-content">
+					<ul>
+						{posts.map((post) => (
+							<li>
+								<PostCard post={post} />
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+		))
+	}
+</section>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('.folder-header').forEach((header) => {
+		header.addEventListener('click', () => {
+			const open = header.classList.toggle('open');
+			header.nextElementSibling?.classList.toggle('open', open);
+			header.setAttribute('aria-expanded', String(open));
+		});
+	});
+</script>
+
+<style>
+	.category-folder {
+		margin-bottom: 2rem;
+		border: 2px solid #313244;
+		border-radius: 12px;
+		overflow: hidden;
+		background: #1e1e2e;
+	}
+	.folder-header {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		padding: 1.5rem;
+		border: none;
+		background: #313244;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+		transition: background 0.2s ease;
+		user-select: none;
+	}
+	.folder-header:hover {
+		background: #3a3d52;
+	}
+	.folder-icon {
+		font-size: 1.5rem;
+		margin-right: 1rem;
+		color: #cdd6f4;
+		transition: transform 0.3s ease;
+	}
+	.folder-header.open .folder-icon {
+		transform: rotate(90deg);
+	}
+	.category-title {
+		font-size: 1.8rem;
+		color: #89b4fa;
+		margin: 0;
+		flex: 1;
+	}
+	.post-count {
+		color: #b4befe;
+		font-size: 0.9rem;
+		background: #1e1e2e;
+		padding: 0.3rem 0.8rem;
+		border-radius: 12px;
+	}
+	.folder-content {
+		max-height: 0;
+		overflow: hidden;
+		transition: max-height 0.3s ease;
+	}
+	.folder-content.open {
+		max-height: 5000px;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2rem;
+		list-style-type: none;
+		margin: 0;
+		padding: 2rem;
+	}
+	li {
+		width: calc(50% - 1rem);
+	}
+	@media (max-width: 720px) {
+		ul {
+			gap: 1em;
+			padding: 1rem;
+		}
+		li {
+			width: 100%;
+		}
+		.folder-header {
+			padding: 1rem;
+		}
+		.category-title {
+			font-size: 1.3rem;
+		}
+	}
+</style>

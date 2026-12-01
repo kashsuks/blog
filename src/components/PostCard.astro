@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import type { Post } from '../lib/posts';
+import { url } from '../lib/url';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	post: Post;
+}
+
+const { post } = Astro.props;
+---
+
+<a href={url(`/${post.id}/`)}>
+	{post.data.heroImage && <Image width={720} height={360} src={post.data.heroImage} alt="" />}
+	<h4 class="title">
+		{post.data.title}
+		{post.data.draft && <span class="draft-badge">Draft</span>}
+	</h4>
+	<p class="date">
+		<FormattedDate date={post.data.pubDate} />
+	</p>
+</a>
+
+<style>
+	a {
+		display: block;
+		text-decoration: none;
+	}
+	a * {
+		transition: 0.2s ease;
+	}
+	img {
+		margin-bottom: 0.5rem;
+		border-radius: 12px;
+	}
+	.title {
+		margin: 0 0 0.5rem;
+		color: #89b4fa;
+		line-height: 1.3;
+	}
+	.date {
+		margin: 0;
+		color: rgb(var(--gray));
+	}
+	.draft-badge {
+		font-size: 0.6em;
+		vertical-align: middle;
+		margin-left: 0.5em;
+		padding: 0.15em 0.6em;
+		border-radius: 999px;
+		background: #f9e2af;
+		color: #1e1e2e;
+	}
+	a:hover .title,
+	a:hover .date {
+		color: #b4befe;
+	}
+	a:hover img {
+		box-shadow: var(--box-shadow);
+	}
+</style>

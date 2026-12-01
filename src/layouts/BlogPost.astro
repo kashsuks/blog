@@ -8,12 +8,12 @@ import Header from '../components/Header.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, category } = Astro.props;
 ---
 
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} image={heroImage} />
 		<style>
 			main {
 				width: calc(100% - 2em);
@@ -34,14 +34,23 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				max-width: calc(100% - 2em);
 				margin: auto;
 				padding: 1em;
-				color: rgb(var(--gray-dark));
+				color: #cdd6f4;
 			}
 			.title {
 				margin-bottom: 1em;
 				padding: 1em 0;
 				text-align: center;
-				line-height: 1;
+				line-height: 1.2;
 				color: #89b4fa;
+			}
+			.category {
+				display: inline-block;
+				margin-bottom: 0.75em;
+				padding: 0.2em 0.8em;
+				border-radius: 999px;
+				background: #313244;
+				color: #b4befe;
+				font-size: 0.8em;
 			}
 			.title h1 {
 				margin: 0 0 0.5em 0;
@@ -66,6 +75,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				</div>
 				<div class="prose">
 					<div class="title">
+						{category && <span class="category">{category}</span>}
 						<div class="date">
 							<FormattedDate date={pubDate} />
 							{
@@ -81,7 +91,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 					</div>
 					<slot />
 				</div>
-				<script src="https://giscus.app/client.js"
+				<script is:inline src="https://giscus.app/client.js"
         data-repo="kashsuks/blog"
         data-repo-id="R_kgDOQLsoiQ"
         data-category="General"

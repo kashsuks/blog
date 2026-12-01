@@ -8,7 +8,7 @@
 	--accent: #1e1e2e;
 	--accent-dark: #000d8a;
 	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
+	--gray: 147, 153, 178;
 	--gray-light: 229, 233, 240;
 	--gray-dark: 34, 41, 57;
 	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
@@ -128,9 +128,9 @@ img {
 }
 code {
 	padding: 2px 5px;
-	background-color: #e6e9ef;
-	color: #000000;
-	border-radius: 2px;
+	background-color: #313244;
+	color: #f5c2e7;
+	border-radius: 4px;
 }
 pre {
 	padding: 1.5em;
@@ -147,7 +147,7 @@ blockquote {
 }
 hr {
 	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+	border-top: 1px solid #45475a;
 }
 @media (max-width: 720px) {
 	body {
