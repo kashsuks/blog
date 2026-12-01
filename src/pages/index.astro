@@ -41,6 +41,24 @@ const sortedCategories = Object.keys(groupedPosts).sort((a, b) => a.localeCompar
 				padding: 3em 1em;
 			}
 			
+			/* Welcome text */
+			.welcome {
+				text-align: center;
+				padding: 2rem 0;
+			}
+
+			.welcome h1 {
+				color: #89b4fa;
+				font-size: 2.369rem;
+				margin: 0 0 0.5rem;
+			}
+
+			.welcome p {
+				color: rgb(var(--gray));
+				font-size: 1.25rem;
+				margin: 0;
+			}
+
 			/* General posts styling */
 			.general-posts {
 				margin-bottom: 3rem;
@@ -205,6 +223,9 @@ const sortedCategories = Object.keys(groupedPosts).sort((a, b) => a.localeCompar
 				.general-posts ul li:first-child .title {
 					font-size: 1.563em;
 				}
+				.welcome h1 {
+					font-size: 1.563em;
+				}
 				.folder-header {
 					padding: 1rem;
 				}
@@ -217,6 +238,13 @@ const sortedCategories = Object.keys(groupedPosts).sort((a, b) => a.localeCompar
 	<body>
 		<Header />
 		<main>
+			<section class="welcome">
+				<h1>Welcome to my corner of the internet!</h1>
+				<p>I (sometimes) post things here</p>
+			</section>
+
+			<div class="section-divider"></div>
+
 			<!-- General Posts Section -->
 			{generalPosts.length > 0 && (
 				<section class="general-posts">
