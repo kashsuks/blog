@@ -4,7 +4,7 @@ description: 'Steering a farm robot along a repeating rainbow of waypoints'
 pubDate: 'Dec 2, 2026'
 heroImage: '../../../assets/aoc-2026.jpg'
 category: "Advent of Code 2026"
-draft: true
+draft: false
 ---
 
 Really neat problem today! Got to brush up a bit more on my lambda skills and found them to actually be quite useful.
