@@ -4,7 +4,7 @@ description: 'Every number a very fancy microwave can show'
 pubDate: 'Dec 5, 2026'
 heroImage: '../../../assets/aoc-2026.jpg'
 category: "Advent of Code 2026"
-draft: true
+draft: false
 ---
 
 Regex saved my time but it made me lost my sanity! Now, would I suggest you learn regex because it's useful? Yes! But it absolutely does not keep you sane. If you would like to learn more (and understand this solution) you should totally take a look at [Regex Crossword](https://regexcrossword.com/).
