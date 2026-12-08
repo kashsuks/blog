@@ -1,10 +1,10 @@
 ---
 title: 'Day 8'
-description: 'Finding a letter in a string that is way too big to build'
+description: 'Finding a letter in a string'
 pubDate: 'Dec 8, 2026'
 heroImage: '../../../assets/aoc-2026.jpg'
 category: "Advent of Code 2026"
-draft: true
+draft: false
 ---
 
 This one was pretty simple because it's very similar to [Codeforces 1705C](https://codeforces.com/problemset/problem/1705/C) and [USACO's Secret Cow Code](https://usaco.org/index.php?page=viewproblem2&cpid=692). In all three, the string gets too big to build, so you find a letter by tracing it back to where it was copied from.
